@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06121c">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-nTkuApCZbMjzQa0DEyvmMI2K983PpKv1/A/uM81uEkA='; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>SPY Türkiye · Kapalı teste katıl</title>
   <meta name="description" content="SPY Türkiye’nin ücretsiz Android testine katıl. Aynı Google hesabıyla önce gruba, ardından Google Play testine katıl.">
   <meta property="og:type" content="website">
@@ -32,23 +32,31 @@
     .meta{color:var(--gold);font-size:.875rem;font-weight:650}
     p{margin:0;color:var(--muted);text-wrap:pretty}
     strong{color:var(--ink);font-weight:650}
-    ol{list-style:none;margin:1.25rem 0;padding:0;display:grid;gap:1rem}
     .action{display:flex;align-items:center;justify-content:center;padding:.78rem .7rem;gap:.65rem;min-height:3.45rem;width:100%;font-weight:730;line-height:1.32;letter-spacing:-.012em;text-decoration:none;text-align:center;font-size:1.075rem;border:1px solid transparent;border-radius:.8rem}
     svg{display:block;width:1.45rem;height:1.45rem;flex:none}
     .group{color:#201506;background:#ffbf70;border-color:#ffd29b}
-    .play{background:#c73320;color:#fff;border-color:#ef6249}
-    .install{color:#fff6e8;border-color:#89a2b4;background:#172e3f}
 
-    .slot{margin:1.2rem 0}
     .row{display:flex;align-items:center;gap:.85rem;padding:.4rem 0 .6rem}
     .num{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#183044;color:#f7d3a6;font-size:.92rem;font-weight:750;flex:none}
     .row p{font-size:1rem}
     .short{display:flex;justify-content:center;align-items:center;gap:.55rem;margin:1.35rem 0 .9rem;padding:.8rem;color:#ffca82;text-decoration:none;border:1px solid #465469;border-radius:.8rem;font-weight:660;font-size:1rem;text-align:center;min-height:3.2rem}
     .short svg{width:1.2rem;height:1.2rem}
-    .returning .group,.visited .play{color:var(--ink);background:#142d3f;border-color:#51748c}
-    .returning:not(.visited) .play,.visited .short{color:#201506;background:#ffbf70;border-color:#ffd29b}
+    .help-link{display:inline-flex;align-items:center;min-height:2.75rem;color:#ffd295;font-size:1rem;font-weight:660;text-decoration-thickness:1px;text-underline-offset:4px}
+    .fix{display:none;padding:1rem;border:1px solid #607c8f;background:#102735;border-radius:1rem;margin:.3rem 0 1rem;scroll-margin-top:1rem}
+    .fix:target{display:block}
+    .copy:has(.fix:target) .help-link,.fix:target~.slot,.fix:target~p:not(.invite){display:none}
+    .fix h2{font-size:1.23rem;line-height:1.25;margin:0 0 .85rem}
+    .fix p{margin:.7rem 0}
+    .fix a{display:inline-flex;align-items:center;min-height:2.9rem}
+    .fix .back{font-size:1rem;color:var(--muted);margin:0}
+    .slot{margin:.5rem 0 1rem}
+    .play{color:#fff;background:#174568;border-color:#447592}
+    .installed{margin-top:1rem;border-top:1px solid var(--line)}
+    .installed .short{margin:.4rem 0 1rem}
+    .installed summary{color:var(--gold)}
+    #adimlar{scroll-margin-top:1rem}
     .inline{color:var(--gold);font-weight:640;text-decoration:underline;text-underline-offset:3px}
-    .invite{color:#bfcedc;font-size:.94rem;margin-bottom:1rem;padding:0}
+    .invite{color:#bfcedc;font-size:1rem;margin:.65rem 0 1rem;padding:0}
     .trouble{border-top:1px solid var(--line);padding:.45rem 0}
     details{margin:0}
     .trouble p{font-size:1rem;line-height:1.6}
@@ -80,17 +88,31 @@
     <div class="cover"><img src="spy-turkiye.png" width="1024" height="500" alt="SPY Türkiye" fetchpriority="high"></div>
     <div class="copy">
       <header><h1>Teste katıl</h1><span class="meta">Android · Ücretsiz</span></header>
-      <p>Her adımda <strong>Play Store’daki Google hesabını</strong> kullan.</p>
-      <div class="slot">
-        <div class="row"><span class="num">1</span><p>Google’da <strong>Gruba katıl</strong> seçeneğini onayla ve buraya dön.</p></div>
-        <a class="action group" id="grup" href="https://groups.google.com/g/spy-turkiye-test/about" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="7.4" r="3.4"/><path d="M2 20v-1c0-3.2 2.8-5.3 6.5-5.3S15 15.8 15 19v1M15.2 4.3a3.4 3.4 0 0 1 0 6.5M17.5 14.2c2.7.7 4.5 2.5 4.5 5V20"/></svg>Gruba katıl</a>
+      <p>Play Store’daki profil resmine dokun. <strong>Orada yazan e-postayı</strong> iki adımda da kullan.</p>
+      <a class="help-link" href="#erisim">“App not available” hatası mı aldın?</a>
+      <section id="erisim" class="fix" aria-labelledby="fix-title" tabindex="-1">
+        <h2 id="fix-title">SPY Türkiye · Test erişimi</h2>
+        <p><strong>1. Google Grubu’nu kontrol et.</strong> Sağ üstteki hesaba dokun. Play Store’daki e-postayı seç. “Gruba katıl” görünüyorsa dokun ve açılan pencerede katılımı onayla. “Üyelik ayarlarım” görünüyorsa zaten üyesin.</p>
+        <a class="action group" href="https://groups.google.com/g/spy-turkiye-test/about" target="_blank" rel="noopener noreferrer">Grup üyeliğimi kontrol et</a>
+        <p><strong>2. Test ekranındaki hesabı kontrol et.</strong> Hata çıksa bile sağ üstteki profil resmine dokun. Gruptaki e-postayı seç. “Become a tester” görünürse onayla.</p>
+        <a class="action play" href="https://play.google.com/apps/testing/com.zeropinggames.spyturkiye" target="_blank" rel="noopener noreferrer">Google Play testini aç</a>
+        <p>“You are a tester” yazıyorsa kaydın tamam. Aynı ekrandaki indirme bağlantısına dokun. Testten ayrılma.</p>
+        <p>Hata sürüyorsa bu sayfayı Chrome’da aç. Üç yerde de e-posta aynıysa bir süre sonra tekrar dene.</p>
+        <a class="back" href="#adimlar">Katılım adımlarına dön</a>
+      </section>
+      <div class="slot" id="adimlar">
+        <div class="row"><span class="num">1</span><p>Grupta <strong>Gruba katıl</strong> düğmesine dokun. Açılan pencerede onayla ve buraya dön.</p></div>
+        <a class="action group" id="grup" href="https://groups.google.com/g/spy-turkiye-test/about" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="7.4" r="3.4"/><path d="M2 20v-1c0-3.2 2.8-5.3 6.5-5.3S15 15.8 15 19v1M15.2 4.3a3.4 3.4 0 0 1 0 6.5M17.5 14.2c2.7.7 4.5 2.5 4.5 5V20"/></svg>Google Grubu’nu aç</a>
       </div>
       <div class="slot">
-        <div class="row"><span class="num">2</span><p id="notice" aria-live="polite">Zaten gruptaysan buradan başla. Google Play’de test kaydını onayla.</p></div>
-        <a class="action play" id="test" href="https://play.google.com/apps/testing/com.zeropinggames.spyturkiye" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.3 2 14 11.8 4.3 22a2.3 2.3 0 0 1-.8-1.9V3.9a2.3 2.3 0 0 1 .8-1.9Zm1.95.08 10.83 6.2-2.16 2.38L6.25 2.08ZM18.38 9l2.88 1.62c1.35.78 1.35 2.01 0 2.78l-2.87 1.64-2.49-3.1L18.38 9Zm-1.25 6.71L6.26 21.96l8.63-8.9 2.24 2.65Z"/></svg>Test kullanıcısı ol</a>
+        <div class="row"><span class="num">2</span><p>Gruba üyeysen Google Play’de <strong>Test kullanıcısı ol</strong> veya <strong>Become a tester</strong> seçeneğini onayla.</p></div>
+        <a class="action play" id="test" href="https://play.google.com/apps/testing/com.zeropinggames.spyturkiye" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.3 2 14 11.8 4.3 22a2.3 2.3 0 0 1-.8-1.9V3.9a2.3 2.3 0 0 1 .8-1.9Zm1.95.08 10.83 6.2-2.16 2.38L6.25 2.08ZM18.38 9l2.88 1.62c1.35.78 1.35 2.01 0 2.78l-2.87 1.64-2.49-3.1L18.38 9Zm-1.25 6.71L6.26 21.96l8.63-8.9 2.24 2.65Z"/></svg>Gruba üyeyim · Teste geç</a>
       </div>
-      <p>Kayıt onayını gördüğünde teste katılmış olursun. Aynı ekrandan oyunu indirebilirsin.</p>
-      <a class="short" href="https://play.google.com/store/apps/details?id=com.zeropinggames.spyturkiye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12M8 11l4 4 4-4"/></svg>Kayıtlıyım · Play Store’u aç</a>
+      <p><strong>“You are a tester”</strong> yazdığında kaydın tamam. Oyunu o ekrandaki bağlantıdan indir.</p>
+      <details class="installed">
+        <summary>Google test kaydımı onayladı</summary>
+        <a class="short" href="https://play.google.com/store/apps/details?id=com.zeropinggames.spyturkiye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12M8 11l4 4 4-4"/></svg>Play Store’da oyunu aç</a>
+      </details>
       <p class="invite">Oyunu dene, görüşlerini paylaş ve <strong>14 gün</strong> boyunca grupta ve testte kal.</p>
       <div class="trouble">
         <details>
@@ -103,12 +125,11 @@
         </details>
         <details>
           <summary>Grup ekranında takıldım</summary>
-          <p><a class="inline" href="https://groups.google.com/g/spy-turkiye-test/about" target="_blank" rel="noopener noreferrer">Grup bilgilerini aç</a>. “Gruba katıl” düğmesine dokun ve açılan pencerede onayla. Zaten üyeysen konuşmaları açmadan 2. adıma geç. Bağlantı mesajlaşma uygulamasında açıldıysa Chrome’da dene.</p>
+          <p><a class="inline" href="https://groups.google.com/g/spy-turkiye-test/about" target="_blank" rel="noopener noreferrer">Grup bilgilerini aç</a>. Profil resminden Play Store’daki hesabı seç. Google’da katılımı onayladıysan 2. adıma geç. Bağlantı mesajlaşma uygulamasında açıldıysa Chrome’da dene.</p>
         </details>
       </div>
       <footer><span>ZeroPing Games</span><a href="https://spy-turkiye-gizlilik.tyfn85.chatgpt.site" target="_blank" rel="noopener noreferrer">Gizlilik politikası</a></footer>
     </div>
   </main>
-  <script>(()=>{const g=document.getElementById("grup"),step=document.getElementById("test"),msg=document.getElementById("notice");g.addEventListener("click",()=>{document.querySelector("main").classList.add("returning");msg.textContent="Gruba katılmayı onayladıysan şimdi test kullanıcısı ol.";});step.addEventListener("click",()=>{document.querySelector("main").classList.add("visited");});})();</script>
 </body>
 </html>
